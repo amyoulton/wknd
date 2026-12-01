@@ -1,0 +1,321 @@
+{
+  "templates": [
+    {
+      "name": "adventure-detail",
+      "urls": [
+        "https://wknd.site/us/en/adventures/climbing-new-zealand.html"
+      ],
+      "representativeUrl": "https://wknd.site/us/en/adventures/climbing-new-zealand.html",
+      "description": "Adventure detail: breadcrumb, image carousel, title, trip facts sidebar beside Overview/Itinerary/What to Bring tabs",
+      "blocks": [
+        {
+          "name": "carousel-hero",
+          "instances": [
+            ".carousel.cmp-carousel--mini"
+          ]
+        },
+        {
+          "name": "table-trip-facts",
+          "instances": [
+            ".contentfragment.cmp-contentfragment--elements"
+          ]
+        },
+        {
+          "name": "tabs-article",
+          "instances": [
+            ".tabs.panelcontainer"
+          ]
+        }
+      ],
+      "urlPattern": "/us/en/adventures/*",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Breadcrumb",
+          "selector": [
+            ".breadcrumb.cmp-breadcrumb--fixed"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".breadcrumb.cmp-breadcrumb--fixed"
+          ]
+        },
+        {
+          "id": "rc2",
+          "name": "Image carousel",
+          "selector": [
+            ".carousel.cmp-carousel--mini"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-hero"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3",
+          "name": "Page title",
+          "selector": [
+            ".title.cmp-title--underline:has(h1)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".title.cmp-title--underline:has(h1)"
+          ]
+        },
+        {
+          "id": "rc4",
+          "name": "Trip facts sidebar + tabbed trip details",
+          "selector": [
+            ".container.aem-GridColumn--default--3:has(dl.cmp-contentfragment__elements)",
+            "main.cmp-layout-container--fixed main.container:has(dl.cmp-contentfragment__elements)"
+          ],
+          "style": "split",
+          "blocks": [
+            "table-trip-facts",
+            "tabs-article"
+          ],
+          "defaultContent": [
+            ".title:has(h5)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "adventure-listing",
+      "urls": [
+        "https://wknd.site/us/en/adventures.html"
+      ],
+      "representativeUrl": "https://wknd.site/us/en/adventures.html",
+      "description": "Adventures listing: page title, hero teaser, and filterable tabbed grid of adventure cards",
+      "blocks": [
+        {
+          "name": "hero-panel",
+          "instances": [
+            ".teaser.cmp-teaser--hero"
+          ]
+        },
+        {
+          "name": "tabs-card-grid",
+          "instances": [
+            ".tabs.panelcontainer"
+          ]
+        }
+      ],
+      "urlPattern": "/us/en/*",
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Page title",
+          "selector": [
+            "main.cmp-layout-container--fixed:has(h1.cmp-title__text)",
+            ".title:has(h1)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".title:has(h1)"
+          ]
+        },
+        {
+          "id": "rc2",
+          "name": "Adventures hero teaser",
+          "selector": [
+            ".teaser.cmp-teaser--hero"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-panel"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "Current Adventures heading",
+          "selector": [
+            ".title.cmp-title--underline"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".title.cmp-title--underline"
+          ]
+        },
+        {
+          "id": "rc5",
+          "name": "Current Adventures filter tabs",
+          "selector": [
+            ".tabs.panelcontainer"
+          ],
+          "style": null,
+          "blocks": [
+            "tabs-card-grid"
+          ],
+          "defaultContent": []
+        }
+      ]
+    },
+    {
+      "name": "home",
+      "urls": [
+        "https://wknd.site/us/en.html"
+      ],
+      "representativeUrl": "https://wknd.site/us/en.html",
+      "description": "Site home page: hero carousel, featured article, article and adventure card grids, featured adventure teaser",
+      "blocks": [
+        {
+          "name": "carousel-hero",
+          "instances": [
+            ".carousel.cmp-carousel--hero"
+          ]
+        },
+        {
+          "name": "columns-featured",
+          "instances": [
+            ".teaser.cmp-teaser--featured"
+          ]
+        },
+        {
+          "name": "cards-article",
+          "instances": [
+            ".image-list.list"
+          ]
+        },
+        {
+          "name": "hero-panel",
+          "instances": [
+            ".teaser.cmp-teaser--hero.cmp-teaser--imagebottom"
+          ]
+        }
+      ],
+      "urlPattern": "/us/*",
+      "sections": [
+        {
+          "id": "rc2",
+          "name": "Hero carousel",
+          "selector": [
+            ".carousel.cmp-carousel--hero"
+          ],
+          "style": null,
+          "blocks": [
+            "carousel-hero"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc3",
+          "name": "Featured article",
+          "selector": [
+            ".teaser.cmp-teaser--featured"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-featured"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "Recent Articles heading",
+          "selector": [
+            ".aem-Grid > .cmp-teaser--featured ~ .title.cmp-title--underline"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".aem-Grid > .cmp-teaser--featured ~ .title.cmp-title--underline"
+          ]
+        },
+        {
+          "id": "rc5",
+          "name": "Recent Articles list",
+          "selector": [
+            "main.cmp-layout-container--fixed:nth-of-type(1) .aem-Grid > .image-list.list"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-article"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc6",
+          "name": "All Articles CTA",
+          "selector": [
+            "main.cmp-layout-container--fixed:nth-of-type(1) .aem-Grid > .button.cmp-button--primary"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "main.cmp-layout-container--fixed:nth-of-type(1) .aem-Grid > .button.cmp-button--primary"
+          ]
+        },
+        {
+          "id": "rc8",
+          "name": "Next Adventures heading",
+          "selector": [
+            ".aem-Grid > .cmp-button--primary ~ .title.cmp-title--underline"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".aem-Grid > .cmp-button--primary ~ .title.cmp-title--underline"
+          ]
+        },
+        {
+          "id": "rc9",
+          "name": "Climbing New Zealand hero teaser",
+          "selector": [
+            ".teaser.cmp-teaser--hero.cmp-teaser--imagebottom"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-panel"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc10",
+          "name": "Where do you want to go heading",
+          "selector": [
+            "main.cmp-layout-container--fixed .aem-Grid > .title:not(.cmp-title--underline)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "main.cmp-layout-container--fixed .aem-Grid > .title:not(.cmp-title--underline)"
+          ]
+        },
+        {
+          "id": "rc11",
+          "name": "Adventures list",
+          "selector": [
+            "main.cmp-layout-container--fixed:not(:nth-of-type(1)) .aem-Grid > .image-list.list"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-article"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc12",
+          "name": "All Trips CTA",
+          "selector": [
+            "main.cmp-layout-container--fixed:not(:nth-of-type(1)) .aem-Grid > .button.cmp-button--primary"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "main.cmp-layout-container--fixed:not(:nth-of-type(1)) .aem-Grid > .button.cmp-button--primary"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "da"
+  }
+}

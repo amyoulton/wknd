@@ -1,0 +1,129 @@
+/* tabs-article: values from wknd.site .cmp-tabs computed styles */
+.tabs-article {
+  display: flow-root;
+  color: var(--text-color);
+}
+
+/* tab row */
+.tabs-article .tabs-article-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabs-article .tabs-article-tab {
+  box-sizing: border-box;
+  min-width: 48px;
+  max-height: 48px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: 8px 16px;
+  background-color: transparent;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-xs);
+  font-weight: 400;
+  line-height: 21px;
+  text-align: initial;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* source removes the focus outline; keep it for keyboard users only */
+.tabs-article .tabs-article-tab:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.tabs-article .tabs-article-tab[aria-selected='true'] {
+  border: 0;
+  background-color: var(--text-color);
+  color: var(--background-color);
+}
+
+/* panels: free-form article content */
+.tabs-article .tabs-article-panel {
+  display: flow-root;
+  padding: 0;
+}
+
+.tabs-article .tabs-article-panel[hidden] {
+  display: none;
+}
+
+.tabs-article .tabs-article-panel:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.tabs-article .tabs-article-panel h2 {
+  margin: 27px 0 13.5px;
+  font-family: var(--heading-font-family);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 54px;
+  color: var(--text-color);
+}
+
+.tabs-article .tabs-article-panel h2 strong,
+.tabs-article .tabs-article-panel h2 b {
+  font-weight: 700;
+}
+
+.tabs-article .tabs-article-panel h3 {
+  margin: 27px 0 13.5px;
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 36px;
+  color: var(--text-color);
+}
+
+.tabs-article .tabs-article-panel p {
+  margin: 0 0 13.5px;
+  font-size: var(--body-font-size-m);
+  line-height: 45px;
+  color: var(--text-color);
+  text-align: justify;
+}
+
+/* image paragraphs behave like the source image wrapper (inline img, 27px line box) */
+.tabs-article .tabs-article-panel p:has(picture, img) {
+  margin: 0;
+  line-height: 27px;
+}
+
+.tabs-article .tabs-article-panel img {
+  width: 100%;
+  height: auto;
+  margin: 7px 0;
+}
+
+.tabs-article .tabs-article-panel ul {
+  display: block;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabs-article .tabs-article-panel li {
+  padding-left: 12px;
+  line-height: 36px;
+}
+
+/* source bullet: small right-pointing triangle (wknd-icon-font glyph) */
+.tabs-article .tabs-article-panel ul li::before {
+  content: '';
+  display: inline-block;
+  position: relative;
+  top: -2px;
+  left: -7px;
+  margin-right: 3px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid currentcolor;
+  vertical-align: middle;
+}

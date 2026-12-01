@@ -1,0 +1,87 @@
+/* cards-article: source .cmp-image-list (wknd.site image list) */
+.cards-article ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-article .cards-article-card {
+  flex: 0 1 260px;
+  min-width: 0;
+  margin: 0 0 32px;
+  padding: 0;
+}
+
+/* image: fixed 200px cover, 7px gap below (source inline-image line box) */
+.cards-article .cards-article-card-image {
+  padding-bottom: 7px;
+}
+
+.cards-article .cards-article-card-image p {
+  margin: 0;
+}
+
+.cards-article .cards-article-card-image a {
+  display: block;
+}
+
+.cards-article .cards-article-card-image picture {
+  display: block;
+}
+
+.cards-article .cards-article-card-image img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  margin: 0;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* body */
+.cards-article .cards-article-card-body p {
+  margin: 0;
+  font-family: var(--body-font-family);
+}
+
+/* title: paragraph holding the link */
+.cards-article .cards-article-card-body p:has(a) {
+  font-size: var(--body-font-size-m);
+  font-weight: 600;
+  line-height: 27px;
+  text-transform: uppercase;
+}
+
+.cards-article .cards-article-card-body a:any-link,
+.cards-article .cards-article-card-body a:hover {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+/* description: one line, clipped with ellipsis */
+.cards-article .cards-article-card-body p:not(:has(a)) {
+  width: 100%;
+  margin-top: 16px;
+  overflow: hidden;
+  color: var(--dark-color);
+  font-size: var(--body-font-size-xs);
+  line-height: 21px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (width >= 768px) {
+  .cards-article ul {
+    justify-content: normal;
+  }
+
+  .cards-article .cards-article-card {
+    padding-right: 14px;
+  }
+}

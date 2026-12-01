@@ -1,0 +1,31 @@
+{
+  "variantName": "carousel-hero",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Full-width hero carousel. Each slide: wide landscape image with a content panel (H2 title, description paragraph, CTA button) overlapping the lower edge of the image. Dot indicators centred below the slides; previous/next arrow buttons aligned right on the same line.",
+  "contentPattern": {
+    "columns": 2,
+    "rows": [
+      [
+        "carousel-hero"
+      ],
+      [
+        "slide image",
+        "H2 title, description paragraph, CTA link"
+      ]
+    ],
+    "rowRepeats": "one row per slide"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use at the top of a landing page to rotate between featured adventures or stories. Each row is one slide.",
+    "pagesUsing": [
+      "/us/en",
+      "/us/en/adventures/climbing-new-zealand"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-29"
+  },
+  "reuseGuidance": "Reuse for any rotating hero with image + headline + short text + one CTA per slide. A single row renders as a static hero without controls. For a single static hero teaser use hero-panel instead."
+}

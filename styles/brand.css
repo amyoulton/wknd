@@ -1,0 +1,52 @@
+/* WKND brand tokens — extracted from https://wknd.site/us/en.html computed styles */
+:root {
+  /* colors */
+  --background-color: #fff;
+  --light-color: #ebebeb;
+  --dark-color: #696969;
+  --text-color: #202020;
+  --link-color: #202020;
+  --link-hover-color: #0045ff;
+  --brand-primary: #ffea00;
+  --brand-primary-text: #202020;
+  --border-color: #ebebeb;
+
+  /* fonts */
+  --body-font-family: 'Source Sans Pro', source-sans-fallback, 'Helvetica Neue', helvetica, arial, sans-serif;
+  --heading-font-family: asar, asar-fallback, georgia, 'Times New Roman', times, serif;
+
+  /* body sizes */
+  --body-font-size-m: 18px;
+  --body-font-size-s: 16px;
+  --body-font-size-xs: 14px;
+  --body-line-height: 1.5;
+  --paragraph-line-height: 1.75;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 28px;
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 14px;
+  --heading-font-size-xs: 14px;
+
+  /* labels, buttons, eyebrows */
+  --label-font-size: 14px;
+  --label-font-weight: 600;
+
+  /* layout */
+  --content-max-width: 1164px;
+  --content-padding: 14px;
+  --section-spacing: 24px;
+  --nav-height: 64px;
+}
+
+@media (width >= 900px) {
+  :root {
+    --heading-font-size-xxl: 40px;
+    --heading-font-size-xl: 36px;
+    --heading-font-size-l: 24px;
+    --heading-font-size-m: 20px;
+    --section-spacing: 36px;
+  }
+}

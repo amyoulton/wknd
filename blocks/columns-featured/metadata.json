@@ -1,0 +1,17 @@
+{
+  "variantName": "columns-featured",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Featured article teaser: large image on the left (about 60% width), content panel on the right with an eyebrow label (\"Featured Article\"), H2 title, description paragraph and a CTA button. Stacks image-over-content on mobile.",
+  "contentPattern": {
+    "columns": 2,
+    "rows": [
+      ["columns-featured"],
+      ["image", "eyebrow paragraph, H2 title, description paragraph, CTA link"]
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Use to promote a single featured article or page with a prominent image beside a short teaser and a call to action.",
+  "reuseGuidance": "Reuse for any two-column image + teaser promo. The eyebrow is optional: a short paragraph placed before the heading is styled as the eyebrow. Put the image cell first for image-left layout."
+}

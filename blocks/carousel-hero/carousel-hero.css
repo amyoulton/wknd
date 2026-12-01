@@ -1,0 +1,272 @@
+/*
+ * carousel-hero
+ * Values from wknd.site computed styles:
+ *   home  .carousel.cmp-carousel--hero (image + text panel slides)
+ *   trip  .carousel.cmp-carousel--mini (image-only slides)
+ * Source breakpoints: 768px (indicators float left below it), 1165px (overlapping panel).
+ */
+
+/* full-bleed: the source carousel spans the viewport */
+main > .section > .carousel-hero-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.carousel-hero {
+  position: relative;
+  margin-bottom: 39px;
+  color: var(--text-color);
+}
+
+.carousel-hero .carousel-hero-slides,
+.carousel-hero .carousel-hero-slide-indicators {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel-hero .carousel-hero-slides {
+  display: flex;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  overflow: scroll clip;
+  scrollbar-width: none;
+}
+
+.carousel-hero .carousel-hero-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-hero .carousel-hero-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+}
+
+/* image */
+.carousel-hero .carousel-hero-slide-image {
+  width: 100%;
+  max-height: 400px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.carousel-hero .carousel-hero-slide-image picture,
+.carousel-hero .carousel-hero-slide-image img {
+  display: block;
+  width: 100%;
+}
+
+.carousel-hero .carousel-hero-slide-image img {
+  aspect-ratio: 1600 / 900;
+  max-height: 400px;
+  margin: 0;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* text panel */
+.carousel-hero .carousel-hero-slide-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 0 14px;
+  font-size: var(--body-font-size-m);
+  line-height: 27px;
+}
+
+.carousel-hero .carousel-hero-slide-content h1,
+.carousel-hero .carousel-hero-slide-content h2,
+.carousel-hero .carousel-hero-slide-content h3 {
+  margin: 18px 0 0;
+  color: var(--text-color);
+  font-family: var(--heading-font-family);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 54px;
+}
+
+.carousel-hero .carousel-hero-slide-content p {
+  margin: 0;
+  font-size: var(--body-font-size-m);
+  line-height: var(--paragraph-line-height);
+  text-align: justify;
+}
+
+.carousel-hero .carousel-hero-slide-content p.button-wrapper {
+  margin: 18px 0;
+  line-height: 27px;
+  text-align: left;
+}
+
+main .carousel-hero .carousel-hero-slide-content a.button:any-link {
+  padding: 14px 35px;
+}
+
+/* controls: arrows float right, dots fill the rest of the line */
+.carousel-hero .carousel-hero-controls {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  padding: 0;
+}
+
+.carousel-hero .carousel-hero-controls nav {
+  flex: 1 1 auto;
+}
+
+.carousel-hero .carousel-hero-slide-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-top: 9px;
+  padding: 14px 0 0 14px;
+  line-height: 0;
+}
+
+.carousel-hero .carousel-hero-slide-indicator {
+  margin: 0 7px;
+  font-size: 0;
+}
+
+.carousel-hero .carousel-hero-slide-indicator button {
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(175 175 175);
+  cursor: pointer;
+}
+
+.carousel-hero .carousel-hero-slide-indicator button:disabled,
+.carousel-hero .carousel-hero-slide-indicator button[aria-current="true"] {
+  background-color: rgb(0 0 0 / 80%);
+  cursor: default;
+}
+
+.carousel-hero .carousel-hero-navigation-buttons {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 3.6px;
+  height: 27px;
+
+  /* source arrows float, so only the dots line (9px + 10px) adds height */
+  margin-bottom: -8px;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.carousel-hero .carousel-hero-navigation-buttons button {
+  position: relative;
+  box-sizing: border-box;
+  width: 26px;
+  height: 24px;
+  margin: 0 13.33px 0 0;
+  padding: 1px 0 1px 6px;
+  border: 0;
+  background: none;
+  color: rgb(0 0 0);
+  cursor: pointer;
+}
+
+/* arrow shaft */
+.carousel-hero .carousel-hero-navigation-buttons button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 7px;
+  width: 18px;
+  height: 2px;
+  background-color: currentcolor;
+  transform: translateY(-50%);
+}
+
+/* arrow head */
+.carousel-hero .carousel-hero-navigation-buttons button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  width: 9px;
+  height: 9px;
+  border: solid currentcolor;
+  border-width: 2px 0 0 2px;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.carousel-hero .carousel-hero-navigation-buttons button.slide-next::after {
+  left: auto;
+  right: 2px;
+  transform: translateY(-50%) rotate(135deg);
+}
+
+/* image-only slides (trip page "mini" carousel): no text panel */
+.carousel-hero:not(:has(.carousel-hero-slide-content)) {
+  margin-bottom: 0;
+}
+
+.carousel-hero .carousel-hero-slide:not(:has(.carousel-hero-slide-content)) .carousel-hero-slide-image {
+  max-height: none;
+  margin: 7px 0 14px;
+}
+
+.carousel-hero .carousel-hero-slide:not(:has(.carousel-hero-slide-content)) .carousel-hero-slide-image img {
+  aspect-ratio: auto;
+  height: 400px;
+  min-height: 400px;
+  max-height: none;
+}
+
+.carousel-hero:not(:has(.carousel-hero-slide-content)) .carousel-hero-slide-indicators {
+  justify-content: center;
+  padding: 0;
+}
+
+/* source renders the inline img on a text baseline: ~7px strut gap under the image on phones */
+@media (width < 768px) {
+  .carousel-hero .carousel-hero-slide:has(.carousel-hero-slide-content) .carousel-hero-slide-image {
+    padding-bottom: 7px;
+  }
+}
+
+@media (width >= 768px) {
+  .carousel-hero {
+    margin-bottom: 72px;
+  }
+
+  .carousel-hero .carousel-hero-slide-indicators {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (width >= 1165px) {
+  .carousel-hero .carousel-hero-slide {
+    align-items: center;
+  }
+
+  .carousel-hero .carousel-hero-slide-image {
+    max-height: 640px;
+  }
+
+  .carousel-hero .carousel-hero-slide-image img {
+    aspect-ratio: auto;
+    height: 640px;
+    max-height: 640px;
+  }
+
+  .carousel-hero .carousel-hero-slide-content {
+    width: 1192px;
+    max-width: 100%;
+    min-height: 180px;
+    margin-top: -180px;
+    padding: 0 28px;
+    background-color: var(--background-color);
+  }
+}

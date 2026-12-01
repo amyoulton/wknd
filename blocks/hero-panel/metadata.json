@@ -1,0 +1,32 @@
+{
+  "variantName": "hero-panel",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Full-width static hero teaser: wide landscape image with a content panel (H2 title, description paragraph, CTA button) overlapping the lower edge of the image, inset from the sides.",
+  "contentPattern": {
+    "columns": 1,
+    "rows": [
+      [
+        "hero-panel"
+      ],
+      [
+        "image"
+      ],
+      [
+        "H2 title, description paragraph, CTA link"
+      ]
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "description": "Use mid-page to promote a single adventure or trip with a large image, a headline, short copy and one call to action.",
+    "pagesUsing": [
+      "/us/en",
+      "/us/en/adventures"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-29"
+  },
+  "reuseGuidance": "Reuse for any single image + overlapping text panel teaser. Image row first, content row second; the image row is optional. For rotating slides use carousel-hero."
+}

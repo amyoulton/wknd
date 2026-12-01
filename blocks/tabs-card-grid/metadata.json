@@ -1,0 +1,18 @@
+{
+  "variantName": "tabs-card-grid",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Filter tabs (All, Climbing, Cycling, Skiing, Surfing, Travel) in an uppercase tab row with a dark active tab; each panel is a 4-across grid of adventure teasers (linked 4:3 image, linked uppercase title, single-line truncated description) linking to /us/en/adventures/*.html. Card markup matches cards-article.",
+  "contentPattern": {
+    "columns": 2,
+    "rows": [
+      ["tabs-card-grid"],
+      ["tab label", "panel content: for each card, a linked image, a linked title paragraph, a description paragraph (repeat per card)"]
+    ],
+    "rowRepeats": "one row per tab; a row with a label and an empty panel cell renders an empty panel"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Use for a tabbed filter over a list of teasers (e.g. adventures by activity), where each tab's panel is a grid of image + linked title + short description cards.",
+  "reuseGuidance": "One row per tab: first cell is the tab label, second cell holds the panel's cards as a flat sequence. Each card starts at an image (optionally linked), followed by its linked title paragraph and a description paragraph. Panel cards reuse the cards-article card markup (cards-article-card, -card-image, -card-body) built by scripts/card-grid.js. Section headings stay as default content outside the block."
+}

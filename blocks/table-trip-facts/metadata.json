@@ -1,0 +1,18 @@
+{
+  "variantName": "table-trip-facts",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Trip facts sidebar: a vertical list of label/value pairs (Activity, Adventure Type, Trip Length, Group Size, Difficulty, Price). Each fact shows a small grey label above a bold value, with a grey left border.",
+  "contentPattern": {
+    "columns": 2,
+    "rows": [
+      ["table-trip-facts"],
+      ["label (e.g. Activity)", "value (e.g. Rock Climbing)"]
+    ],
+    "rowRepeats": "one row per fact; no header row. Empty rows are dropped; a one-cell row renders as a value without a label."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Use for a short list of key facts about a page subject (e.g. an adventure's activity, length, group size, difficulty, price), shown as label above value.",
+  "reuseGuidance": "One row per fact: first cell is the label, second cell is the value (may contain links or inline formatting). Renders as a description list (dl > div > dt + dd). Do not add a header row."
+}

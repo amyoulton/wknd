@@ -1,0 +1,18 @@
+{
+  "variantName": "tabs-article",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Tabs (Overview, Itinerary, What to Bring) in a tab row; each panel holds free-form article content: headings, full-width images, paragraphs and lists (e.g. Overview: H2, image, paragraph, image, 'Related trips:' + list; Itinerary: H2 Day 1, image, paragraph, H2 Day 2, image, paragraph; What to Bring: image, paragraphs).",
+  "contentPattern": {
+    "columns": 2,
+    "rows": [
+      ["tabs-article"],
+      ["tab label", "panel content: headings, images, paragraphs, lists as authored"]
+    ],
+    "rowRepeats": "one row per tab; a row with a label and an empty content cell keeps its tab with an empty panel"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Use for article-style content split into tabs (e.g. a trip's overview, itinerary and packing list), where each panel is ordinary rich text rather than a card grid.",
+  "reuseGuidance": "One row per tab: first cell is the tab label, second cell holds the panel content exactly as it should read (headings, images, paragraphs, lists). Content is kept as authored. For tabbed teaser grids use tabs-card-grid instead."
+}

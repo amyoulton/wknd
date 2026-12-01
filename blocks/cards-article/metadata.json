@@ -1,0 +1,18 @@
+{
+  "variantName": "cards-article",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Row of four teaser cards without borders: linked 4:3 image on top, linked uppercase title, then a single-line truncated description. Used for the Recent Articles list and the adventures list.",
+  "contentPattern": {
+    "columns": 2,
+    "rows": [
+      ["cards-article"],
+      ["image (linked)", "linked title, description paragraph"]
+    ],
+    "rowRepeats": "one row per card"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Use for lists of article or adventure teasers that each link to a detail page.",
+  "reuseGuidance": "Reuse for any grid of image + linked title + short description teasers. One row per card; four per row on desktop, wrapping on smaller screens. Section headings and \"All ...\" CTA buttons stay as default content outside the block."
+}

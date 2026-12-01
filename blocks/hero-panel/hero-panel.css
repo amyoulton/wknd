@@ -1,0 +1,99 @@
+/* hero-panel: values from wknd.site .cmp-teaser--hero computed styles */
+
+/* full-bleed: the source teaser spans the viewport, not the 1164px content column */
+main > .section > .hero-panel-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-color);
+}
+
+.hero-panel .hero-panel-image {
+  width: 100%;
+  max-height: 400px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.hero-panel .hero-panel-image picture,
+.hero-panel .hero-panel-image img {
+  display: block;
+  width: 100%;
+}
+
+.hero-panel .hero-panel-image img {
+  height: auto;
+  max-height: 400px;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* source CTA teaser (home, cmp-teaser--imagebottom) anchors the crop to the image bottom;
+   the CTA-less teaser (adventures) stays centred */
+.hero-panel:has(a.button) .hero-panel-image img {
+  object-position: center bottom;
+}
+
+.hero-panel .hero-panel-content {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  padding: 0 14px;
+}
+
+.hero-panel .hero-panel-content h2 {
+  margin: 18px 0 0;
+  font-family: var(--heading-font-family);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 54px;
+  color: var(--text-color);
+}
+
+.hero-panel .hero-panel-content p {
+  margin: 0;
+  font-size: var(--body-font-size-m);
+  line-height: var(--paragraph-line-height);
+}
+
+.hero-panel .hero-panel-content p.button-wrapper {
+  margin: 18px 0;
+  line-height: 0;
+}
+
+main .hero-panel a.button:any-link {
+  padding: 14px 35px;
+  font-size: var(--label-font-size);
+  font-weight: var(--label-font-weight);
+  line-height: 21px;
+}
+
+/* source switches to the overlapping white panel at 1165px */
+@media (width >= 1165px) {
+  .hero-panel .hero-panel-image {
+    max-height: 640px;
+  }
+
+  .hero-panel .hero-panel-image img {
+    height: 640px;
+    max-height: 640px;
+  }
+
+  .hero-panel .hero-panel-content {
+    width: 1192px;
+    max-width: 100%;
+    min-height: 180px;
+    margin-top: -180px;
+    padding: 0 28px;
+    background-color: var(--background-color);
+  }
+
+  .hero-panel.hero-panel-no-image .hero-panel-content {
+    margin-top: 0;
+  }
+}

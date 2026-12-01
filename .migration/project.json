@@ -1,0 +1,11 @@
+{
+  "type": "da",
+  "sites": {
+    "wknd": {
+      "previewOrg": "amyoulton",
+      "previewSite": "wknd",
+      "contentHostUrl": "https://content.da.live/amyoulton/wknd/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

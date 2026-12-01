@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://wknd.site/us/en/adventures/climbing-new-zealand.html",
+  "path": "us/en/adventures/climbing-new-zealand",
+  "timestamp": "2026-11-29T22:21:21.544Z",
+  "title": "Climbing New Zealand",
+  "template": "adventure-detail",
+  "blocks": [
+    "carousel-hero",
+    "table-trip-facts",
+    "tabs-article"
+  ],
+  "importScript": "b0e0fd04bb36"
+}

@@ -1,0 +1,50 @@
+/* trip facts: label above value; source .cmp-contentfragment--elements */
+
+/* mobile: facts flow inline and wrap, no rule (source <= 1024px) */
+.table-trip-facts .table-trip-facts-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 18px 0;
+  padding: 0;
+}
+
+.table-trip-facts .table-trip-facts-item {
+  box-sizing: content-box;
+  height: 84px;
+  margin: 0 0 22.5px;
+  padding: 0 36px 0 0;
+  text-transform: uppercase;
+}
+
+.table-trip-facts .table-trip-facts-label {
+  padding-top: 12px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--dark-color);
+}
+
+.table-trip-facts .table-trip-facts-label:empty {
+  display: none;
+}
+
+.table-trip-facts .table-trip-facts-value {
+  margin: 0;
+  padding-top: 7px;
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  line-height: 21px;
+  color: var(--text-color);
+}
+
+/* desktop sidebar: one fact per row with a grey left rule */
+@media (width >= 900px) {
+  .table-trip-facts .table-trip-facts-list {
+    flex-flow: column nowrap;
+  }
+
+  .table-trip-facts .table-trip-facts-item {
+    padding: 0 18px;
+    border-left: 5px solid var(--border-color);
+  }
+}

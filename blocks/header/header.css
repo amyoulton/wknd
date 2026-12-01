@@ -468,8 +468,11 @@ header .nav-signin-form hr {
     margin-top: 10px;
   }
 
+  /* one-line row of section links (flat list, or children of a parent item) */
+  header .nav-sections nav > ul,
   header .nav-sections ul ul {
     display: flex;
+    flex-wrap: nowrap;
   }
 
   header .nav-sections a.nav-sections-root:any-link {

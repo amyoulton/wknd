@@ -15,6 +15,8 @@ async function fetchNavFragment() {
   if (!resp.ok) return null;
   const container = document.createElement('div');
   container.innerHTML = await resp.text();
+  // DA/EDS wraps list-item text and images in <p>: unwrap so local and published markup match
+  container.querySelectorAll('li > p').forEach((p) => p.replaceWith(...p.childNodes));
   container.querySelectorAll('img[src]').forEach((img) => {
     const src = img.getAttribute('src');
     if (!/^(https?:|data:|\/)/.test(src)) img.src = new URL(src, resp.url).href;
@@ -139,7 +141,7 @@ function decorateLocale(section) {
     toggle.setAttribute('aria-controls', list.id);
     list.querySelectorAll(':scope > li').forEach((country) => {
       country.className = 'nav-locale-country';
-      const flag = country.querySelector(':scope > img');
+      const flag = country.querySelector(':scope > img, :scope > picture > img');
       if (flag) flag.className = 'nav-locale-flag';
       const name = wrapText(country, 'nav-locale-country-name');
       const langs = country.querySelector(':scope > ul');
@@ -289,8 +291,10 @@ export default async function decorate(block) {
   if (sections.sections) {
     const list = sections.sections.querySelector(':scope > ul');
     if (list) {
-      // root item (e.g. Home) wraps the section links, mirroring the source nav tree
-      list.querySelectorAll(':scope > li > a').forEach((a) => a.classList.add('nav-sections-root'));
+      // an item with a nested list is a parent (hidden on desktop); its children are the sections
+      list.querySelectorAll(':scope > li').forEach((li) => {
+        if (li.querySelector(':scope > ul')) li.querySelector(':scope > a')?.classList.add('nav-sections-root');
+      });
       const links = list.querySelectorAll('li li > a');
       (links.length ? links : list.querySelectorAll(':scope > li > a')).forEach((a) => {
         if (isCurrentSection(a)) {

@@ -85,8 +85,8 @@ h6 {
 }
 
 /* underlined section titles: short yellow bar under the heading */
-main .default-content-wrapper > h1::after,
-main .default-content-wrapper > h2::after {
+main .default-content-wrapper h1::after,
+main .default-content-wrapper h2::after {
   content: '';
   display: block;
   width: 84px;
@@ -155,8 +155,9 @@ main .button-container {
   display: inline;
 }
 
+/* standalone CTA: the source button component has no margin of its own */
 p.button-wrapper {
-  margin: 27px 0 13.5px;
+  margin: 0;
 }
 
 a.button:any-link,
@@ -274,28 +275,72 @@ main img {
   width: 100%;
 }
 
-/* sections */
+/* sections: stacked flush, as on the source, where each component (title,
+   list, button, separator) carries its own spacing. flow-root keeps child
+   margins inside their section instead of collapsing across sections. */
 main > .section {
-  margin: var(--section-spacing) 0;
+  display: flow-root;
+  margin: 0;
 }
 
+/* each wrapper also contains its margins, like the source's floated grid
+   columns: a heading's bottom margin adds to the next block's top margin */
 main > .section > div {
+  display: flow-root;
   box-sizing: border-box;
   max-width: var(--content-max-width);
   margin: auto;
   padding: 0 var(--content-padding);
 }
 
-main > .section:first-of-type {
-  margin-top: 0;
+/* section metadata */
+
+/* divider-bottom: thin rule closing the section (source .cmp-separator:
+   64px space above and below a 0-height hr with 1px #ebebeb top and bottom
+   borders, spanning the content column) */
+main > .section.divider-bottom::after {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - (2 * var(--content-padding)));
+  max-width: calc(var(--content-max-width) - (2 * var(--content-padding)));
+  margin: 64px auto;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
 }
 
-/* section metadata */
+/* breadcrumb: source .cmp-breadcrumb item metrics (offset, 10px padding, line box) */
+main .section.breadcrumb p {
+  margin: 7px 0 0;
+  padding: 10px 0;
+  font-size: 12px;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+@media (width >= 900px) {
+  main .section.breadcrumb p {
+    margin-top: 5px;
+    font-size: var(--body-font-size-xs);
+    line-height: 21px;
+  }
+}
+
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+/* split sidebar: on the source the "Share" h5 (23.38px margins) flows after the
+   floated trip facts, so its top margin lands at the top of the sidebar column */
+main .section.split > div:first-child {
+  padding-top: 23.38px;
+}
+
+main .section.split .default-content-wrapper h5 {
+  margin: 0 0 23.38px;
 }
 
 /* split: narrow sidebar (trip facts, share label) beside the main block (tabs).

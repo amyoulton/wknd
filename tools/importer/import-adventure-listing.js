@@ -56,27 +56,18 @@ const PAGE_TEMPLATE = {
     },
     {
       "id": "rc4",
-      "name": "Current Adventures heading",
+      "name": "Current Adventures: heading, filter tabs, divider",
       "selector": [
+        ".aem-Grid > .title.cmp-title--underline:has(+ .tabs)",
         ".title.cmp-title--underline"
       ],
-      "style": null,
-      "blocks": [],
-      "defaultContent": [
-        ".title.cmp-title--underline"
-      ]
-    },
-    {
-      "id": "rc5",
-      "name": "Current Adventures filter tabs",
-      "selector": [
-        ".tabs.panelcontainer"
-      ],
-      "style": null,
+      "style": "divider-bottom",
       "blocks": [
         "tabs-card-grid"
       ],
-      "defaultContent": []
+      "defaultContent": [
+        ".title.cmp-title--underline"
+      ]
     }
   ]
 };

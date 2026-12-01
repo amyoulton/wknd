@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://wknd.site/us/en/adventures/climbing-new-zealand.html",
   "path": "us/en/adventures/climbing-new-zealand",
-  "timestamp": "2026-11-29T22:21:21.544Z",
+  "timestamp": "2026-12-01T22:08:57.313Z",
   "title": "Climbing New Zealand",
   "template": "adventure-detail",
   "blocks": [
@@ -10,5 +10,5 @@
     "table-trip-facts",
     "tabs-article"
   ],
-  "importScript": "b0e0fd04bb36"
+  "importScript": "18e2a65da2a9"
 }

@@ -244,6 +244,12 @@ main .carousel-hero .carousel-hero-slide-content a.button:any-link {
     justify-content: center;
     padding: 0;
   }
+
+  /* trip page: the source's floated arrows (27px) end 8px below the carousel box
+     and the next container clears them */
+  .carousel-hero:not(:has(.carousel-hero-slide-content)) {
+    margin-bottom: 8px;
+  }
 }
 
 @media (width >= 1165px) {

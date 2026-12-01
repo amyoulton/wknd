@@ -9,7 +9,10 @@
  *   temporary marked <hr> that is removed in afterTransform.
  * afterTransform: insert Section Metadata blocks for styled sections.
  * Verified for templates: home, adventure-listing, adventure-detail
- * (rc4 "split" -> Section Metadata style: split).
+ * (detail rc1 "breadcrumb", detail rc4 "split", home rc4/rc10 and listing rc4
+ * "divider-bottom" -> Section Metadata style). The source's visible
+ * .separator rules are removed by the cleanup transformer and re-created by
+ * the "divider-bottom" section style.
  */
 
 const MARKER = 'data-excat-section-id';

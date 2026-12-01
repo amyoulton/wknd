@@ -448,98 +448,48 @@ var CustomImportScript = (() => {
       },
       {
         "id": "rc4",
-        "name": "Recent Articles heading",
+        "name": "Recent Articles: heading, article cards, All Articles CTA, divider",
         "selector": [
+          ".aem-Grid > .title.cmp-title--underline:has(+ .image-list)",
           ".aem-Grid > .cmp-teaser--featured ~ .title.cmp-title--underline"
         ],
-        "style": null,
-        "blocks": [],
-        "defaultContent": [
-          ".aem-Grid > .cmp-teaser--featured ~ .title.cmp-title--underline"
-        ]
-      },
-      {
-        "id": "rc5",
-        "name": "Recent Articles list",
-        "selector": [
-          "main.cmp-layout-container--fixed:nth-of-type(1) .aem-Grid > .image-list.list"
-        ],
-        "style": null,
+        "style": "divider-bottom",
         "blocks": [
           "cards-article"
         ],
-        "defaultContent": []
-      },
-      {
-        "id": "rc6",
-        "name": "All Articles CTA",
-        "selector": [
-          "main.cmp-layout-container--fixed:nth-of-type(1) .aem-Grid > .button.cmp-button--primary"
-        ],
-        "style": null,
-        "blocks": [],
         "defaultContent": [
-          "main.cmp-layout-container--fixed:nth-of-type(1) .aem-Grid > .button.cmp-button--primary"
+          ".aem-Grid > .title.cmp-title--underline:has(+ .image-list)",
+          ".aem-Grid > .image-list + .button.cmp-button--primary"
         ]
       },
       {
         "id": "rc8",
-        "name": "Next Adventures heading",
+        "name": "Next Adventures: heading + Climbing New Zealand hero teaser",
         "selector": [
-          ".aem-Grid > .cmp-button--primary ~ .title.cmp-title--underline"
-        ],
-        "style": null,
-        "blocks": [],
-        "defaultContent": [
-          ".aem-Grid > .cmp-button--primary ~ .title.cmp-title--underline"
-        ]
-      },
-      {
-        "id": "rc9",
-        "name": "Climbing New Zealand hero teaser",
-        "selector": [
-          ".teaser.cmp-teaser--hero.cmp-teaser--imagebottom"
+          ".aem-Grid > .button.cmp-button--primary ~ .title.cmp-title--underline"
         ],
         "style": null,
         "blocks": [
           "hero-panel"
         ],
-        "defaultContent": []
-      },
-      {
-        "id": "rc10",
-        "name": "Where do you want to go heading",
-        "selector": [
-          "main.cmp-layout-container--fixed .aem-Grid > .title:not(.cmp-title--underline)"
-        ],
-        "style": null,
-        "blocks": [],
         "defaultContent": [
-          "main.cmp-layout-container--fixed .aem-Grid > .title:not(.cmp-title--underline)"
+          ".aem-Grid > .button.cmp-button--primary ~ .title.cmp-title--underline"
         ]
       },
       {
-        "id": "rc11",
-        "name": "Adventures list",
+        "id": "rc10",
+        "name": "Where do you want to go: heading, adventure cards, All Trips CTA, divider",
         "selector": [
-          "main.cmp-layout-container--fixed:not(:nth-of-type(1)) .aem-Grid > .image-list.list"
+          ".aem-Grid > .title:not(.cmp-title--underline):has(+ .image-list)",
+          "main.cmp-layout-container--fixed .aem-Grid > .title:not(.cmp-title--underline)"
         ],
-        "style": null,
+        "style": "divider-bottom",
         "blocks": [
           "cards-article"
         ],
-        "defaultContent": []
-      },
-      {
-        "id": "rc12",
-        "name": "All Trips CTA",
-        "selector": [
-          "main.cmp-layout-container--fixed:not(:nth-of-type(1)) .aem-Grid > .button.cmp-button--primary"
-        ],
-        "style": null,
-        "blocks": [],
         "defaultContent": [
-          "main.cmp-layout-container--fixed:not(:nth-of-type(1)) .aem-Grid > .button.cmp-button--primary"
+          ".aem-Grid > .title:not(.cmp-title--underline):has(+ .image-list)",
+          ".aem-Grid > .image-list + .button.cmp-button--primary"
         ]
       }
     ]

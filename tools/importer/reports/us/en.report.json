@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://wknd.site/us/en.html",
   "path": "us/en",
-  "timestamp": "2026-11-29T22:21:03.904Z",
+  "timestamp": "2026-12-01T22:08:46.946Z",
   "title": "WKND Adventures and Travel",
   "template": "home",
   "blocks": [
@@ -12,5 +12,5 @@
     "cards-article",
     "hero-panel"
   ],
-  "importScript": "9bc73c902e2d"
+  "importScript": "73f8ac1b3256"
 }

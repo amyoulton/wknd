@@ -22,9 +22,9 @@
   --body-line-height: 1.5;
   --paragraph-line-height: 1.75;
 
-  /* heading sizes (mobile) */
-  --heading-font-size-xxl: 36px;
-  --heading-font-size-xl: 28px;
+  /* heading sizes (mobile); source h1/h2 do not scale down on phones */
+  --heading-font-size-xxl: 40px;
+  --heading-font-size-xl: 36px;
   --heading-font-size-l: 24px;
   --heading-font-size-m: 20px;
   --heading-font-size-s: 14px;
@@ -43,8 +43,6 @@
 
 @media (width >= 900px) {
   :root {
-    --heading-font-size-xxl: 40px;
-    --heading-font-size-xl: 36px;
     --heading-font-size-l: 24px;
     --heading-font-size-m: 20px;
     --section-spacing: 36px;

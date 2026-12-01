@@ -351,7 +351,7 @@ var CustomImportScript = (() => {
         "selector": [
           ".breadcrumb.cmp-breadcrumb--fixed"
         ],
-        "style": null,
+        "style": "breadcrumb",
         "blocks": [],
         "defaultContent": [
           ".breadcrumb.cmp-breadcrumb--fixed"
@@ -359,7 +359,7 @@ var CustomImportScript = (() => {
       },
       {
         "id": "rc2",
-        "name": "Image carousel",
+        "name": "Image carousel + page title",
         "selector": [
           ".carousel.cmp-carousel--mini"
         ],
@@ -367,16 +367,6 @@ var CustomImportScript = (() => {
         "blocks": [
           "carousel-hero"
         ],
-        "defaultContent": []
-      },
-      {
-        "id": "rc3",
-        "name": "Page title",
-        "selector": [
-          ".title.cmp-title--underline:has(h1)"
-        ],
-        "style": null,
-        "blocks": [],
         "defaultContent": [
           ".title.cmp-title--underline:has(h1)"
         ]

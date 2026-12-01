@@ -14,6 +14,9 @@
 .columns-featured .columns-featured-img-col {
   display: flex;
   flex-direction: column;
+
+  /* stacked (source): the inline img sits on a text baseline, ~7px strut gap below it */
+  padding-bottom: 7px;
   line-height: 0;
 }
 
@@ -31,6 +34,9 @@
   box-sizing: content-box;
   display: flex;
   flex-direction: column;
+
+  /* stacked (source): the panel is pulled up 18px over the space above */
+  margin-top: -18px;
   padding: 63px 36px 36px;
   background-color: var(--light-color);
 }
@@ -73,6 +79,7 @@ main .columns-featured a.button:any-link {
 
   .columns-featured .columns-featured-img-col {
     flex: 2 1 0%;
+    padding-bottom: 0;
   }
 
   .columns-featured .columns-featured-img-col picture,
@@ -82,5 +89,6 @@ main .columns-featured a.button:any-link {
 
   .columns-featured .columns-featured-content {
     flex: 1 1 0%;
+    margin-top: 0;
   }
 }

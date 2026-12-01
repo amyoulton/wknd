@@ -92,7 +92,8 @@ function closeSignIn(block) {
 }
 
 /**
- * Toggles the mobile menu.
+ * Toggles the mobile drawer. The page is pushed sideways while it is open,
+ * so horizontal overflow is hidden (vertical scrolling stays enabled, as on the source).
  * @param {Element} nav
  * @param {boolean} [force]
  */
@@ -100,8 +101,20 @@ function toggleMenu(nav, force) {
   const expanded = force !== undefined ? !force : nav.getAttribute('aria-expanded') === 'true';
   nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
   const button = nav.querySelector('.nav-hamburger button');
-  if (button) button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
-  document.body.style.overflowY = !expanded && !isDesktop.matches ? 'hidden' : '';
+  if (button) {
+    button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+    button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+  }
+  document.body.style.overflowX = !expanded && !isDesktop.matches ? 'hidden' : '';
+  if (!expanded) closeLocale(nav);
+}
+
+/**
+ * Closes the mobile drawer if it is open (e.g. before opening another header panel).
+ * @param {Element} nav
+ */
+function closeMenu(nav) {
+  if (nav && !isDesktop.matches && nav.getAttribute('aria-expanded') === 'true') toggleMenu(nav, false);
 }
 
 /**
@@ -158,6 +171,7 @@ function decorateLocale(section) {
   toggle.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
+    closeMenu(toggle.closest('nav'));
     const open = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
   });
@@ -274,7 +288,7 @@ export default async function decorate(block) {
 
   const hamburger = document.createElement('div');
   hamburger.className = 'nav-hamburger';
-  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
+  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-expanded="false" aria-label="Open navigation">
       <span class="nav-hamburger-icon"></span>
     </button>`;
   hamburger.querySelector('button').addEventListener('click', () => toggleMenu(nav));
@@ -338,6 +352,7 @@ export default async function decorate(block) {
       signInTrigger.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
+        closeMenu(nav);
         closeLocale(nav);
         const open = modal.getAttribute('aria-hidden') === 'false';
         modal.setAttribute('aria-hidden', open ? 'true' : 'false');
@@ -351,12 +366,14 @@ export default async function decorate(block) {
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.nav-locale')) closeLocale(nav);
     if (!e.target.closest('.nav-signin-box') && e.target !== signInTrigger) closeSignIn(block);
+    // mobile drawer: a click anywhere outside the drawer and the hamburger closes it
+    if (!e.target.closest('.nav-sections, .nav-hamburger')) closeMenu(nav);
   });
   document.addEventListener('keydown', (e) => {
     if (e.code !== 'Escape') return;
     closeLocale(nav);
     closeSignIn(block);
-    if (!isDesktop.matches && nav.getAttribute('aria-expanded') === 'true') toggleMenu(nav, false);
+    closeMenu(nav);
   });
 
   // condensed header after scrolling

@@ -1,0 +1,90 @@
+/* hero-fullbleed: Figma WKND 2.0 "hero" (1440x850 photo, 25% #202020 overlay,
+   64/80 bold uppercase headline, yellow 272x68 CTA, 80px inset bottom-left) */
+
+.hero-fullbleed-container > .hero-fullbleed-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.hero-fullbleed {
+  --hero-fullbleed-min-height: 560px;
+  --hero-fullbleed-inset: 24px;
+  --hero-fullbleed-gap: 32px;
+  --hero-fullbleed-overlay: rgb(32 32 32 / 25%);
+  --hero-fullbleed-heading-size: 40px;
+  --hero-fullbleed-heading-line-height: 50px;
+  --hero-fullbleed-heading-tracking: 0.06em;
+  --hero-fullbleed-heading-max-width: 693px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: var(--hero-fullbleed-min-height);
+  overflow: hidden;
+  background-color: var(--text-color);
+}
+
+.hero-fullbleed .hero-fullbleed-media,
+.hero-fullbleed .hero-fullbleed-media picture {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-fullbleed .hero-fullbleed-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-fullbleed-focus, 70% center);
+}
+
+.hero-fullbleed .hero-fullbleed-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--hero-fullbleed-overlay);
+}
+
+.hero-fullbleed .hero-fullbleed-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--hero-fullbleed-gap);
+  padding: 0 var(--hero-fullbleed-inset) var(--hero-fullbleed-inset);
+}
+
+.hero-fullbleed h1 {
+  max-width: var(--hero-fullbleed-heading-max-width);
+  margin: 0;
+  color: var(--background-color);
+  font-family: var(--body-font-family);
+  font-size: var(--hero-fullbleed-heading-size);
+  font-weight: 700;
+  line-height: var(--hero-fullbleed-heading-line-height);
+  letter-spacing: var(--hero-fullbleed-heading-tracking);
+  text-transform: uppercase;
+}
+
+.hero-fullbleed .hero-fullbleed-content p {
+  margin: 0;
+  color: var(--background-color);
+}
+
+.hero-fullbleed a.button:any-link {
+  padding: 20px;
+  font-size: var(--eyebrow-font-size);
+  line-height: 28px;
+  letter-spacing: var(--eyebrow-letter-spacing);
+}
+
+@media (width >= 900px) {
+  .hero-fullbleed {
+    --hero-fullbleed-min-height: 850px;
+    --hero-fullbleed-inset: 80px;
+    --hero-fullbleed-gap: 48px;
+    --hero-fullbleed-heading-size: 64px;
+    --hero-fullbleed-heading-line-height: 80px;
+  }
+}

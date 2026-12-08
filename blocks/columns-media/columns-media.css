@@ -1,0 +1,111 @@
+/* columns-media: Figma WKND 2.0 "why-winter" (594px text column, 520x350 image,
+   space-between; eyebrow 16/28 #909090, serif 36/60 heading, 20/28 body, outline CTA) */
+
+.columns-media {
+  --columns-media-gap: 32px;
+  --columns-media-text-gap: 16px;
+  --columns-media-text-width: 594px;
+  --columns-media-img-width: 520px;
+  --columns-media-img-ratio: 520 / 350;
+  --columns-media-heading-size: 30px;
+  --columns-media-heading-line-height: 1.5;
+  --columns-media-body-size: 18px;
+  --columns-media-body-line-height: 28px;
+  --columns-media-body-color: #000;
+}
+
+.columns-media .columns-media-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--columns-media-gap);
+}
+
+.columns-media .columns-media-text-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--columns-media-text-gap);
+}
+
+.columns-media .columns-media-text-col :is(p, h2, h3, h4, ul, ol) {
+  margin: 0;
+}
+
+.columns-media .columns-media-text-col p {
+  color: var(--columns-media-body-color);
+  font-size: var(--columns-media-body-size);
+  line-height: var(--columns-media-body-line-height);
+}
+
+/* eyebrow: label paragraph authored first, above the heading
+   (second selector: the same paragraph inside the DA editor wrapper) */
+.columns-media .columns-media-text-col > p:first-child,
+.columns-media .columns-media-text-col > .prosemirror-editor:first-child p {
+  color: var(--muted-text-color);
+  font-size: var(--eyebrow-font-size);
+  font-weight: 600;
+  line-height: var(--eyebrow-line-height);
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+}
+
+.columns-media h2,
+.columns-media h3 {
+  color: var(--columns-media-body-color);
+  font-family: var(--serif-font-family);
+  font-size: var(--columns-media-heading-size);
+  line-height: var(--columns-media-heading-line-height);
+  letter-spacing: var(--feature-heading-letter-spacing);
+}
+
+.columns-media h2::after {
+  content: none;
+}
+
+.columns-media .columns-media-text-col p.button-wrapper {
+  margin-top: 8px;
+}
+
+.columns-media a.button:any-link {
+  padding: 22px;
+  font-size: var(--eyebrow-font-size);
+  line-height: 20px;
+  letter-spacing: var(--eyebrow-letter-spacing);
+}
+
+.columns-media .columns-media-img-col picture {
+  display: block;
+}
+
+.columns-media .columns-media-img-col img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--columns-media-img-ratio);
+  object-fit: cover;
+}
+
+@media (width >= 900px) {
+  .columns-media {
+    --columns-media-gap: 40px;
+    --columns-media-text-gap: 24px;
+    --columns-media-heading-size: 36px;
+    --columns-media-heading-line-height: 60px;
+    --columns-media-body-size: 20px;
+  }
+
+  .columns-media .columns-media-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .columns-media .columns-media-text-col {
+    flex: 0 1 var(--columns-media-text-width);
+    box-sizing: border-box;
+    padding: 10px;
+  }
+
+  .columns-media .columns-media-img-col {
+    flex: 0 1 var(--columns-media-img-width);
+  }
+}

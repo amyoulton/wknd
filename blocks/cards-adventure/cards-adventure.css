@@ -1,0 +1,90 @@
+/* cards-adventure: Figma WKND 2.0 "adventures-grid" (3 cards, 32px gap, white card
+   with 10px inset and soft shadow, 280px image, 24px body padding, serif 24/36 title,
+   20/28 #909090 text, yellow "Book now" CTA) */
+
+.cards-adventure {
+  --cards-adventure-gap: 32px;
+  --cards-adventure-min-width: 280px;
+  --cards-adventure-shadow: 0 4px 16px 0 rgb(0 0 0 / 8%);
+  --cards-adventure-image-height: 240px;
+  --cards-adventure-title-size: 24px;
+  --cards-adventure-title-line-height: 36px;
+  --cards-adventure-text-size: 18px;
+  --cards-adventure-text-line-height: 28px;
+}
+
+.cards-adventure .cards-adventure-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--cards-adventure-min-width), 100%), 1fr));
+  gap: var(--cards-adventure-gap);
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+}
+
+.cards-adventure .cards-adventure-card {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  background-color: var(--background-color);
+  box-shadow: var(--cards-adventure-shadow);
+}
+
+.cards-adventure .cards-adventure-card-image {
+  line-height: 0;
+}
+
+.cards-adventure .cards-adventure-card-image img {
+  display: block;
+  width: 100%;
+  height: var(--cards-adventure-image-height);
+  object-fit: cover;
+}
+
+.cards-adventure .cards-adventure-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+}
+
+.cards-adventure .cards-adventure-card-body :is(p, h2, h3, h4, ul, ol) {
+  margin: 0;
+}
+
+.cards-adventure h3 {
+  color: var(--text-color);
+  font-family: var(--serif-font-family);
+  font-size: var(--cards-adventure-title-size);
+  line-height: var(--cards-adventure-title-line-height);
+  letter-spacing: var(--feature-heading-letter-spacing);
+}
+
+.cards-adventure .cards-adventure-card-body p {
+  color: var(--muted-text-color);
+  font-size: var(--cards-adventure-text-size);
+  line-height: var(--cards-adventure-text-line-height);
+}
+
+/* CTA sits at the bottom so buttons line up across cards
+   (second selector: the DA editor wrapper around the CTA is the flex item) */
+.cards-adventure .cards-adventure-card-body > p.button-wrapper,
+.cards-adventure .cards-adventure-card-body > .prosemirror-editor:has(.button-wrapper) {
+  margin-top: auto;
+}
+
+.cards-adventure a.button:any-link {
+  padding: 20px;
+  font-size: var(--eyebrow-font-size);
+  line-height: 20px;
+  letter-spacing: var(--eyebrow-letter-spacing);
+}
+
+@media (width >= 900px) {
+  .cards-adventure {
+    --cards-adventure-image-height: 280px;
+    --cards-adventure-text-size: 20px;
+  }
+}

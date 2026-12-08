@@ -34,6 +34,18 @@
   --label-font-size: 14px;
   --label-font-weight: 600;
 
+  /* WKND 2.0 (Figma) feature pages */
+  --serif-font-family: 'Source Serif 4', source-serif-fallback, georgia, 'Times New Roman', times, serif;
+  --muted-text-color: #909090;
+  --subtle-color: #f7f7f7;
+  --feature-max-width: 1200px;
+  --feature-padding: 20px;
+  --feature-section-padding: 56px;
+  --eyebrow-font-size: 14px;
+  --eyebrow-line-height: 24px;
+  --eyebrow-letter-spacing: 0.04em;
+  --feature-heading-letter-spacing: 0.02em;
+
   /* layout */
   --content-max-width: 1164px;
   --content-padding: 14px;
@@ -46,5 +58,8 @@
     --heading-font-size-l: 24px;
     --heading-font-size-m: 20px;
     --section-spacing: 36px;
+    --feature-section-padding: 80px;
+    --eyebrow-font-size: 16px;
+    --eyebrow-line-height: 28px;
   }
 }

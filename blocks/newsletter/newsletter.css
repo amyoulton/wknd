@@ -1,0 +1,72 @@
+/* newsletter: Figma WKND 2.0 "newsletter-form" (520px wide, white input with
+   16px inset, #202020 "Sign up" button, both 52px tall) */
+
+.newsletter {
+  --newsletter-max-width: 520px;
+  --newsletter-height: 52px;
+  --newsletter-input-bg: var(--background-color);
+  --newsletter-button-bg: var(--text-color);
+  --newsletter-button-color: var(--background-color);
+
+  max-width: var(--newsletter-max-width);
+  margin: 0 auto;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.newsletter .newsletter-form {
+  display: flex;
+  margin: 0;
+}
+
+.newsletter input {
+  flex: 1;
+  min-width: 0;
+  height: var(--newsletter-height);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--newsletter-input-bg);
+  color: var(--text-color);
+  font-size: var(--body-font-size-s);
+}
+
+.newsletter input::placeholder {
+  color: #000;
+  opacity: 1;
+}
+
+.newsletter button {
+  flex: none;
+  height: var(--newsletter-height);
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--newsletter-button-bg);
+  color: var(--newsletter-button-color);
+  font-size: var(--eyebrow-font-size);
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: var(--eyebrow-letter-spacing);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.newsletter input:focus-visible,
+.newsletter button:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 2px;
+}
+
+.newsletter .newsletter-status {
+  margin: 12px 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.newsletter .newsletter-status:empty {
+  display: none;
+}

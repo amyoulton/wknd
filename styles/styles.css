@@ -22,12 +22,6 @@
 }
 
 @font-face {
-  font-family: source-serif-fallback;
-  size-adjust: 96%;
-  src: local('Georgia');
-}
-
-@font-face {
   font-family: asar-fallback;
   size-adjust: 105%;
   src: local('Georgia');
@@ -332,112 +326,6 @@ main .section.breadcrumb p {
   }
 }
 
-/* feature sections (WKND 2.0 pages designed in Figma): wider 1200px column,
-   80px vertical rhythm, centred eyebrow + serif heading intro.
-   Colour styles: dark (#202020), subtle (#f7f7f7), yellow (brand). */
-main > .section.feature {
-  padding: var(--feature-section-padding) 0;
-}
-
-main > .section.feature > div {
-  max-width: calc(var(--feature-max-width) + (2 * var(--feature-padding)));
-  padding: 0 var(--feature-padding);
-}
-
-main > .section.feature > .default-content-wrapper {
-  margin-bottom: 48px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  text-align: center;
-}
-
-/* body copy under the heading */
-main > .section.feature .default-content-wrapper p {
-  margin: 24px 0 0;
-  font-size: var(--body-font-size-m);
-  line-height: 1.6;
-}
-
-/* eyebrow: the short label paragraph authored first, above the heading.
-   Second selector: the same paragraph inside the DA editor's wrapper. */
-main > .section.feature .default-content-wrapper > p:first-child,
-main > .section.feature .default-content-wrapper > .prosemirror-editor:first-child p {
-  margin: 0 0 var(--eyebrow-gap, 16px);
-  color: var(--eyebrow-color, var(--muted-text-color));
-  font-size: var(--eyebrow-font-size);
-  font-weight: 600;
-  line-height: var(--eyebrow-line-height);
-  letter-spacing: var(--eyebrow-letter-spacing);
-  text-transform: uppercase;
-}
-
-main > .section.feature .default-content-wrapper h2 {
-  margin: 0;
-  font-family: var(--serif-font-family);
-  font-size: 30px;
-  line-height: 1.5;
-  letter-spacing: var(--feature-heading-letter-spacing);
-}
-
-main > .section.feature .default-content-wrapper h2::after {
-  content: none;
-}
-
-main > .section.dark {
-  --eyebrow-color: var(--brand-primary);
-
-  background-color: var(--text-color);
-  color: var(--background-color);
-}
-
-main > .section.dark .default-content-wrapper h2 {
-  color: var(--background-color);
-}
-
-main > .section.subtle {
-  background-color: var(--subtle-color);
-}
-
-main > .section.yellow {
-  --eyebrow-color: var(--brand-primary-text);
-  --eyebrow-gap: 24px;
-
-  background-color: var(--brand-primary);
-  color: var(--brand-primary-text);
-}
-
-main > .section.feature.yellow > .default-content-wrapper {
-  margin-bottom: 24px;
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
-@media (width >= 900px) {
-  main > .section.feature .default-content-wrapper p {
-    font-size: 20px;
-    line-height: 40px;
-  }
-
-  main > .section.feature .default-content-wrapper h2 {
-    font-size: 36px;
-    line-height: 60px;
-  }
-
-  main > .section.feature.dark > .default-content-wrapper {
-    margin-bottom: 64px;
-  }
-
-  main > .section.feature.subtle .default-content-wrapper h2 {
-    font-size: 40px;
-    line-height: 55px;
-  }
-
-  main > .section.feature.yellow .default-content-wrapper h2 {
-    font-size: 48px;
-    line-height: 56px;
-  }
-}
-
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
@@ -481,4 +369,3 @@ main .section.split .default-content-wrapper h5 {
     grid-row: 1 / span 10;
   }
 }
-

@@ -1,20 +1,13 @@
-import { getMetadata } from '../../scripts/aem.js';
-
 /**
- * Fetches the footer fragment: the page's "footer" metadata path when set
- * (e.g. /fragments/wknd-2/footer), otherwise /footer. Tries /content first
- * (local preview), then the site root (DA/EDS). Markup is normalised so local and
- * published render the same: DA wraps list-item content in <p> (unwrapped here)
- * and relative media paths are resolved against the fragment URL.
+ * Fetches the footer fragment. Tries /content first (local preview), then the
+ * site root (DA/EDS). Markup is normalised so local and published render the same:
+ * DA wraps list-item content in <p> (unwrapped here) and relative media paths are
+ * resolved against the fragment URL.
  * @returns {Promise<HTMLElement|null>} container holding the fragment sections
  */
 async function fetchFragment() {
-  const meta = getMetadata('footer');
-  const path = meta
-    ? new URL(meta, window.location).pathname.replace(/(\.plain)?\.html$/, '')
-    : '/footer';
-  let resp = await fetch(`/content${path}.plain.html`);
-  if (!resp.ok) resp = await fetch(`${path}.plain.html`);
+  let resp = await fetch('/content/footer.plain.html');
+  if (!resp.ok) resp = await fetch('/footer.plain.html');
   if (!resp.ok) return null;
   const container = document.createElement('div');
   container.innerHTML = await resp.text();
@@ -45,21 +38,17 @@ function normalisePath(pathname) {
 
 /**
  * Classifies a fragment section by its content so authors can reorder or omit sections.
- * A list of text links is the nav; a second one is the social links.
- * A list that comes with a paragraph (copyright + legal links) is legal text.
  * @param {Element} section top-level fragment section
- * @param {boolean} hasNav whether a nav section was already found
  * @returns {'brand'|'nav'|'social'|'legal'}
  */
-function classifySection(section, hasNav) {
+function classifySection(section) {
   const links = [...section.querySelectorAll('a')];
   const imageLinks = links.filter((a) => a.querySelector('img'));
   const hasList = !!section.querySelector('ul, ol');
-  const hasParagraph = [...section.children].some((el) => el.tagName === 'P');
   if (hasList && imageLinks.length && imageLinks.length === links.length) return 'social';
   if (!hasList && section.querySelector('img') && links.length <= 1
     && !section.textContent.trim()) return 'brand';
-  if (hasList && !imageLinks.length && !hasParagraph) return hasNav ? 'social' : 'nav';
+  if (hasList && !imageLinks.length) return 'nav';
   return 'legal';
 }
 
@@ -89,7 +78,6 @@ function decorateLinkList(list) {
 function decorateIconLinks(section) {
   section.querySelectorAll('a').forEach((a) => {
     const img = a.querySelector('img');
-    if (!img) return; // text social links need no extra decoration
     const name = a.getAttribute('title') || (img && img.getAttribute('alt'));
     if (name) a.setAttribute('aria-label', name);
     a.classList.add('footer-icon-link');
@@ -124,7 +112,7 @@ export default async function decorate(block) {
   const legal = [];
 
   [...fragment.children].forEach((section) => {
-    const type = classifySection(section, !!top.querySelector('.footer-nav'));
+    const type = classifySection(section);
     if (type === 'nav') {
       const nav = buildRegion('nav', 'footer-nav', section);
       nav.setAttribute('aria-label', 'Footer navigation');
@@ -140,9 +128,7 @@ export default async function decorate(block) {
     } else if (type === 'brand') {
       top.append(buildRegion('div', 'footer-brand', section));
     } else {
-      const region = buildRegion('div', 'footer-legal', section);
-      region.querySelectorAll('ul, ol').forEach((list) => list.classList.add('footer-legal-links'));
-      legal.push(region);
+      legal.push(buildRegion('div', 'footer-legal', section));
     }
   });
 

@@ -1,0 +1,13 @@
+{
+  "name": "Fragment",
+  "description": "Includes the content of another page (a fragment) at this spot. One row, one cell holding a link to the fragment page, e.g. /fragments/newsletter-signup.",
+  "variantName": "fragment",
+  "baseBlock": "fragment",
+  "version": "1.0.0",
+  "created": "2026-12-09T00:00:00.000Z",
+  "contentPattern": {
+    "structure": "single link to a fragment page",
+    "columns": 1
+  },
+  "options": []
+}

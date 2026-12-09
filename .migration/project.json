@@ -2,10 +2,10 @@
   "type": "da",
   "sites": {
     "wknd": {
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json",
       "previewOrg": "amyoulton",
       "previewSite": "wknd",
-      "contentHostUrl": "https://content.da.live/amyoulton/wknd/",
-      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+      "contentHostUrl": "https://content.da.live/amyoulton/wknd/"
     }
   }
 }

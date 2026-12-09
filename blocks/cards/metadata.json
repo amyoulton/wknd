@@ -1,0 +1,14 @@
+{
+  "name": "Cards",
+  "description": "Standard bordered card grid: optional image on top, then a heading, text and link. One row per card; cards wrap automatically. For WKND article or adventure teasers use Cards Article instead.",
+  "variantName": "cards",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-12-09T00:00:00.000Z",
+  "contentPattern": {
+    "structure": "image-body repeating",
+    "columns": 2,
+    "rowRepeats": "one row per card"
+  },
+  "options": []
+}

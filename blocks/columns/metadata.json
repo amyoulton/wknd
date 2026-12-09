@@ -1,0 +1,14 @@
+{
+  "name": "Columns",
+  "description": "Side-by-side content columns. Each cell in a row becomes a column (2, 3 or more); a cell holding only an image is shown as an image column. Stacks on mobile. For the image + featured teaser layout use Columns Featured instead.",
+  "variantName": "columns",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-12-09T00:00:00.000Z",
+  "contentPattern": {
+    "structure": "multi-column rows",
+    "columns": 2,
+    "rowRepeats": "one row per band of columns; the cell count of the first row sets the column count"
+  },
+  "options": []
+}

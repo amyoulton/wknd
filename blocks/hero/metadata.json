@@ -1,0 +1,13 @@
+{
+  "name": "Hero",
+  "description": "Standard hero: background image with a large H1 heading over it. One row, one cell. For the WKND image + overlapping text panel teaser use Hero Panel instead.",
+  "variantName": "hero",
+  "baseBlock": "hero",
+  "version": "1.0.0",
+  "created": "2026-12-09T00:00:00.000Z",
+  "contentPattern": {
+    "structure": "image-heading single-cell",
+    "columns": 1
+  },
+  "options": []
+}

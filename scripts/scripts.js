@@ -5,6 +5,7 @@ import {
   decorateSections,
   decorateBlocks,
   decorateTemplateAndTheme,
+  getMetadata,
   waitForFirstImage,
   loadSection,
   loadSections,
@@ -14,6 +15,7 @@ import {
   toClassName,
   toCamelCase,
 } from './aem.js';
+import { getLocale } from './locale.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -190,7 +192,9 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  // Page language: page metadata "Language" (e.g. de-DE), else the market in the URL
+  // (/gb/en/... -> en-GB), else English.
+  document.documentElement.lang = getMetadata('language') || getLocale()?.lang || 'en';
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {

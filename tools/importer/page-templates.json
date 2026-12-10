@@ -244,6 +244,71 @@
           ]
         }
       ]
+    },
+    {
+      "name": "about-us",
+      "urls": [
+        "https://wknd.site/us/en/about-us.html"
+      ],
+      "representativeUrl": "https://wknd.site/us/en/about-us.html",
+      "description": "About Us page: page title, intro text and grids of contributor and guide profile cards (portrait image, name, role, social links).",
+      "urlPattern": "/us/en/about-us",
+      "blocks": [
+        {
+          "name": "cards-profile",
+          "instances": [
+            "main section.cmp-experience-fragment--contributor"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Page title",
+          "selector": [
+            "main > .cmp-container > .aem-Grid > .title:not(.cmp-title--underline)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "main > .cmp-container > .aem-Grid > .title:not(.cmp-title--underline)"
+          ]
+        },
+        {
+          "id": "rc2",
+          "name": "Our Contributors",
+          "selector": [
+            "main > .cmp-container > .aem-Grid > .title.cmp-title--underline:nth-of-type(2)",
+            "main > .cmp-container > .aem-Grid > .text:nth-of-type(3)",
+            "main > .cmp-container > .aem-Grid > section.cmp-experience-fragment--contributor:nth-of-type(-n+4)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-profile"
+          ],
+          "defaultContent": [
+            "main > .cmp-container > .aem-Grid > .title.cmp-title--underline:nth-of-type(2)",
+            "main > .cmp-container > .aem-Grid > .text:nth-of-type(3)"
+          ]
+        },
+        {
+          "id": "rc4",
+          "name": "WKND Guides",
+          "selector": [
+            "main > .cmp-container > .aem-Grid > .title.cmp-title--underline:nth-of-type(4)",
+            "main > .cmp-container > .aem-Grid > .text:nth-of-type(5)",
+            "main > .cmp-container > .aem-Grid > section.cmp-experience-fragment--contributor:nth-of-type(n+5)"
+          ],
+          "style": "space-above",
+          "blocks": [
+            "cards-profile"
+          ],
+          "defaultContent": [
+            "main > .cmp-container > .aem-Grid > .title.cmp-title--underline:nth-of-type(4)",
+            "main > .cmp-container > .aem-Grid > .text:nth-of-type(5)"
+          ]
+        }
+      ]
     }
   ],
   "metadata": {

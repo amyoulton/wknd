@@ -1,0 +1,20 @@
+{
+  "variantName": "cards-profile",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Centred profile cards in a wrapping grid (4 per row desktop, 2 tablet, 1 mobile): circular portrait (about 164px), H3 name, small bold uppercase role line, row of dark icon-only Facebook/Twitter/Instagram buttons. Option 'square' shows the portrait as a square instead of a circle.",
+  "contentPattern": {
+    "columns": 2,
+    "rows": [
+      ["cards-profile"],
+      ["portrait image", "H3 name, role paragraph, paragraph with Facebook/Twitter/Instagram links"]
+    ],
+    "rowRepeats": "one row per person; social links keep per-card order"
+  },
+  "options": [
+    { "class": "square", "label": "Square portrait" }
+  ],
+  "memberVariantIds": [],
+  "usage": "Use for team, contributor or guide listings: one person per row with a portrait, name, role line and social profile links.",
+  "reuseGuidance": "Reuse for any grid of person profiles. One row per person: cell 1 portrait picture, cell 2 heading (name), optional role paragraph and an optional paragraph of social links (Facebook, Twitter/X, Instagram render as icon-only buttons; other links stay as text). Image, role and links can each be omitted. Add the 'square' option for square portraits; default is circular. Section headings and intros stay as default content outside the block."
+}

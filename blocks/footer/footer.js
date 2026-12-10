@@ -1,14 +1,15 @@
+import { fetchMarketFragment } from '../../scripts/locale.js';
+
 /**
- * Fetches the footer fragment. Tries /content first (local preview), then the
- * site root (DA/EDS). Markup is normalised so local and published render the same:
+ * Fetches the footer fragment for the current market (e.g. /gb/en/footer, falling
+ * back to /footer). Markup is normalised so local and published render the same:
  * DA wraps list-item content in <p> (unwrapped here) and relative media paths are
  * resolved against the fragment URL.
  * @returns {Promise<HTMLElement|null>} container holding the fragment sections
  */
 async function fetchFragment() {
-  let resp = await fetch('/content/footer.plain.html');
-  if (!resp.ok) resp = await fetch('/footer.plain.html');
-  if (!resp.ok) return null;
+  const resp = await fetchMarketFragment('footer');
+  if (!resp) return null;
   const container = document.createElement('div');
   container.innerHTML = await resp.text();
   container.querySelectorAll('li > p').forEach((p) => p.replaceWith(...p.childNodes));

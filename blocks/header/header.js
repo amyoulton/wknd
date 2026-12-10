@@ -1,3 +1,5 @@
+import { fetchMarketFragment } from '../../scripts/locale.js';
+
 // desktop layout starts at 900px (mobile-first; smaller widths use the hamburger menu)
 const isDesktop = window.matchMedia('(width >= 900px)');
 
@@ -5,14 +7,13 @@ const isDesktop = window.matchMedia('(width >= 900px)');
 const SECTION_NAMES = ['signin', 'locale', 'brand', 'sections', 'tools', 'signin-dialog'];
 
 /**
- * Fetches the nav fragment. Tries /content first (local preview), then the
- * site root (DA/EDS). Relative image paths are resolved against the fragment URL.
+ * Fetches the nav fragment for the current market (e.g. /gb/en/nav, falling back
+ * to /nav). Relative image paths are resolved against the fragment URL.
  * @returns {Promise<HTMLElement|null>} container holding the fragment sections
  */
 async function fetchNavFragment() {
-  let resp = await fetch('/content/nav.plain.html');
-  if (!resp.ok) resp = await fetch('/nav.plain.html');
-  if (!resp.ok) return null;
+  const resp = await fetchMarketFragment('nav');
+  if (!resp) return null;
   const container = document.createElement('div');
   container.innerHTML = await resp.text();
   // DA/EDS wraps list-item text and images in <p>: unwrap so local and published markup match

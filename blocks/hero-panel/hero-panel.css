@@ -39,6 +39,12 @@ main > .section > .hero-panel-wrapper {
   object-position: center bottom;
 }
 
+/* images without width/height attributes: reserve space at the usual 3:2 ratio
+   so the content below doesn't jump when the image loads */
+.hero-panel .hero-panel-image img:not([width][height]) {
+  aspect-ratio: 3 / 2;
+}
+
 .hero-panel .hero-panel-content {
   box-sizing: border-box;
   position: relative;

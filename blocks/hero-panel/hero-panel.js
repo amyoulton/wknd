@@ -43,6 +43,14 @@ export default function decorate(block) {
   block.querySelectorAll('picture > img').forEach((img) => {
     const url = new URL(img.src, window.location.href);
     if (url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return;
-    img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, true, [{ width: '2000' }]));
+    const picture = createOptimizedPicture(img.src, img.alt, true, [{ width: '2000' }]);
+    // keep the authored dimensions so the browser reserves the image's space before it
+    // loads (createOptimizedPicture drops them, which shifted the content below on mobile)
+    const optimized = picture.querySelector('img');
+    ['width', 'height'].forEach((attr) => {
+      const value = img.getAttribute(attr);
+      if (value) optimized.setAttribute(attr, value);
+    });
+    img.closest('picture').replaceWith(picture);
   });
 }

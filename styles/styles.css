@@ -309,6 +309,11 @@ main > .section.divider-bottom::after {
   border-bottom: 1px solid var(--border-color);
 }
 
+/* space-above: extra gap above a section (About Us: between Our Contributors and WKND Guides) */
+main > .section.space-above {
+  margin-top: 120px;
+}
+
 /* breadcrumb: source .cmp-breadcrumb item metrics (offset, 10px padding, line box) */
 main .section.breadcrumb p {
   margin: 7px 0 0;
@@ -324,6 +329,17 @@ main .section.breadcrumb p {
     font-size: var(--body-font-size-xs);
     line-height: 21px;
   }
+}
+
+/* profile sections (About Us): uppercase section titles, e.g. "OUR CONTRIBUTORS", "WKND GUIDES" */
+main .section.cards-profile-container .default-content-wrapper h2 {
+  text-transform: uppercase;
+}
+
+/* their intro text (source .cmp-text--font-small: 14px, 35px line) */
+main .section.cards-profile-container .default-content-wrapper p {
+  font-size: var(--body-font-size-xs);
+  line-height: 35px;
 }
 
 main .section.light,

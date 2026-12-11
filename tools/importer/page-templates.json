@@ -3,10 +3,24 @@
     {
       "name": "adventure-detail",
       "urls": [
-        "https://wknd.site/us/en/adventures/climbing-new-zealand.html"
+        "https://wknd.site/us/en/adventures/bali-surf-camp.html",
+        "https://wknd.site/us/en/adventures/beervana-portland.html",
+        "https://wknd.site/us/en/adventures/climbing-new-zealand.html",
+        "https://wknd.site/us/en/adventures/colorado-rock-climbing.html",
+        "https://wknd.site/us/en/adventures/cycling-southern-utah.html",
+        "https://wknd.site/us/en/adventures/cycling-tuscany.html",
+        "https://wknd.site/us/en/adventures/downhill-skiing-wyoming.html",
+        "https://wknd.site/us/en/adventures/gastronomic-marais-tour.html",
+        "https://wknd.site/us/en/adventures/napa-wine-tasting.html",
+        "https://wknd.site/us/en/adventures/riverside-camping-australia.html",
+        "https://wknd.site/us/en/adventures/ski-touring-mont-blanc.html",
+        "https://wknd.site/us/en/adventures/surf-camp-costa-rica.html",
+        "https://wknd.site/us/en/adventures/tahoe-skiing.html",
+        "https://wknd.site/us/en/adventures/west-coast-cycling.html",
+        "https://wknd.site/us/en/adventures/whistler-mountain-biking.html",
+        "https://wknd.site/us/en/adventures/yosemite-backpacking.html"
       ],
-      "representativeUrl": "https://wknd.site/us/en/adventures/climbing-new-zealand.html",
-      "description": "Adventure detail: breadcrumb, image carousel, title, trip facts sidebar beside Overview/Itinerary/What to Bring tabs",
+      "description": "Detail page with a photo slideshow at the top, a facts table and tabbed overview/itinerary content",
       "blocks": [
         {
           "name": "carousel-hero",
@@ -27,7 +41,6 @@
           ]
         }
       ],
-      "urlPattern": "/us/en/adventures/*",
       "sections": [
         {
           "id": "rc1",
@@ -74,77 +87,27 @@
       ]
     },
     {
-      "name": "adventure-listing",
+      "name": "search",
       "urls": [
-        "https://wknd.site/us/en/adventures.html"
+        "https://wknd.site/us/en/ai-powered-search.html"
       ],
-      "representativeUrl": "https://wknd.site/us/en/adventures.html",
-      "description": "Adventures listing: page title, hero teaser, and filterable tabbed grid of adventure cards",
-      "blocks": [
-        {
-          "name": "hero-panel",
-          "instances": [
-            ".teaser.cmp-teaser--hero"
-          ]
-        },
-        {
-          "name": "tabs-card-grid",
-          "instances": [
-            ".tabs.panelcontainer"
-          ]
-        }
+      "description": "Search page with a search field and generated results summary",
+      "blocks": []
+    },
+    {
+      "name": "faq",
+      "urls": [
+        "https://wknd.site/us/en/faqs.html"
       ],
-      "urlPattern": "/us/en/*",
-      "sections": [
-        {
-          "id": "rc1",
-          "name": "Page title",
-          "selector": [
-            "main.cmp-layout-container--fixed:has(h1.cmp-title__text)",
-            ".title:has(h1)"
-          ],
-          "style": null,
-          "blocks": [],
-          "defaultContent": [
-            ".title:has(h1)"
-          ]
-        },
-        {
-          "id": "rc2",
-          "name": "Adventures hero teaser",
-          "selector": [
-            ".teaser.cmp-teaser--hero"
-          ],
-          "style": null,
-          "blocks": [
-            "hero-panel"
-          ],
-          "defaultContent": []
-        },
-        {
-          "id": "rc4",
-          "name": "Current Adventures: heading, filter tabs, divider",
-          "selector": [
-            ".aem-Grid > .title.cmp-title--underline:has(+ .tabs)",
-            ".title.cmp-title--underline"
-          ],
-          "style": "divider-bottom",
-          "blocks": [
-            "tabs-card-grid"
-          ],
-          "defaultContent": [
-            ".title.cmp-title--underline"
-          ]
-        }
-      ]
+      "description": "FAQ page with a heading and a list of expandable question-and-answer items",
+      "blocks": []
     },
     {
       "name": "home",
       "urls": [
         "https://wknd.site/us/en.html"
       ],
-      "representativeUrl": "https://wknd.site/us/en.html",
-      "description": "Site home page: hero carousel, featured article, article and adventure card grids, featured adventure teaser",
+      "description": "Homepage with a full-width hero carousel followed by featured content rows and card grids",
       "blocks": [
         {
           "name": "carousel-hero",
@@ -171,7 +134,6 @@
           ]
         }
       ],
-      "urlPattern": "/us/*",
       "sections": [
         {
           "id": "rc2",
@@ -246,13 +208,94 @@
       ]
     },
     {
+      "name": "magazine-article",
+      "urls": [
+        "https://wknd.site/us/en/magazine/arctic-surfing.html",
+        "https://wknd.site/us/en/magazine/guide-la-skateparks.html",
+        "https://wknd.site/us/en/magazine/san-diego-surf.html",
+        "https://wknd.site/us/en/magazine/ski-touring.html",
+        "https://wknd.site/us/en/magazine/western-australia.html"
+      ],
+      "description": "Long-form article page with a hero image, body text with pull quotes and an author bio at the end",
+      "blocks": []
+    },
+    {
+      "name": "magazine-listing",
+      "urls": [
+        "https://wknd.site/us/en/magazine.html"
+      ],
+      "description": "Magazine landing page with a featured article panel, a grid of article cards and members-only teasers",
+      "blocks": []
+    },
+    {
+      "name": "adventure-listing",
+      "urls": [
+        "https://wknd.site/us/en/adventures.html"
+      ],
+      "description": "Adventure listing page with a hero panel and filter tabs above a grid of adventure tiles",
+      "blocks": [
+        {
+          "name": "hero-panel",
+          "instances": [
+            ".teaser.cmp-teaser--hero"
+          ]
+        },
+        {
+          "name": "tabs-card-grid",
+          "instances": [
+            ".tabs.panelcontainer"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "rc1",
+          "name": "Page title",
+          "selector": [
+            "main.cmp-layout-container--fixed:has(h1.cmp-title__text)",
+            ".title:has(h1)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".title:has(h1)"
+          ]
+        },
+        {
+          "id": "rc2",
+          "name": "Adventures hero teaser",
+          "selector": [
+            ".teaser.cmp-teaser--hero"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-panel"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "Current Adventures: heading, filter tabs, divider",
+          "selector": [
+            ".aem-Grid > .title.cmp-title--underline:has(+ .tabs)",
+            ".title.cmp-title--underline"
+          ],
+          "style": "divider-bottom",
+          "blocks": [
+            "tabs-card-grid"
+          ],
+          "defaultContent": [
+            ".title.cmp-title--underline"
+          ]
+        }
+      ]
+    },
+    {
       "name": "about-us",
       "urls": [
         "https://wknd.site/us/en/about-us.html"
       ],
-      "representativeUrl": "https://wknd.site/us/en/about-us.html",
-      "description": "About Us page: page title, intro text and grids of contributor and guide profile cards (portrait image, name, role, social links).",
-      "urlPattern": "/us/en/about-us",
+      "description": "Company page with intro text and grids of contributor and guide profile cards",
       "blocks": [
         {
           "name": "cards-profile",

@@ -10,7 +10,7 @@
  * consecutive card siblings into ONE block: the first card of the run is replaced with the
  * block, the other cards of the run are removed. Calls for an already consumed card do nothing.
  * Target: 2 columns, one row per person: [portrait] | [H3 name, role <p>, social links <p>].
- * Block name: "Cards Profile (square)" for the Our Contributors run, "Cards Profile" otherwise.
+ * Block name: "Cards Profile" (circular portraits, as on the source) for every run.
  */
 const CARD_CLASS = 'cmp-experience-fragment--contributor';
 const CONSUMED = 'data-cards-profile-consumed';
@@ -35,27 +35,6 @@ function runCards(start) {
     el = el.nextElementSibling;
   }
   return cards;
-}
-
-/* text of the nearest heading before the run (stops at a previous card run) */
-function precedingHeading(start) {
-  let el = start.previousElementSibling;
-  while (el && !isCard(el)) {
-    const h = el.matches('h1, h2, h3, h4, h5, h6') ? el : el.querySelector('h1, h2, h3, h4, h5, h6');
-    if (h && h.textContent.trim()) return h.textContent.trim();
-    el = el.previousElementSibling;
-  }
-  return '';
-}
-
-/* true when no card (or already built cards-profile block) comes before this run */
-function isFirstRun(start) {
-  let el = start.previousElementSibling;
-  while (el) {
-    if (isCard(el) || el.hasAttribute(CONSUMED) || el.querySelector(`.${CARD_CLASS}, [${CONSUMED}]`)) return false;
-    el = el.previousElementSibling;
-  }
-  return true;
 }
 
 function buildRow(card, document) {
@@ -116,12 +95,6 @@ export default function parse(element, { document }) {
   const start = runStart(element);
   const cards = runCards(start);
 
-  const heading = precedingHeading(start).toLowerCase();
-  let square;
-  if (heading.includes('contributor')) square = true;
-  else if (heading.includes('guide')) square = false;
-  else square = isFirstRun(start);
-
   const cells = [];
   cards.forEach((card) => {
     const row = buildRow(card, document);
@@ -131,8 +104,8 @@ export default function parse(element, { document }) {
   cards.forEach((card) => card.setAttribute(CONSUMED, ''));
   if (!cells.length) return;
 
-  const name = square ? 'Cards Profile (square)' : 'Cards Profile';
-  const block = WebImporter.Blocks.createBlock(document, { name, cells });
+  // circular portraits for every run, as on the source
+  const block = WebImporter.Blocks.createBlock(document, { name: 'Cards Profile', cells });
   block.setAttribute(CONSUMED, '');
   start.replaceWith(block);
   cards.slice(1).forEach((card) => card.remove());

@@ -61,23 +61,6 @@ var CustomImportScript = (() => {
     }
     return cards;
   }
-  function precedingHeading(start) {
-    let el = start.previousElementSibling;
-    while (el && !isCard(el)) {
-      const h = el.matches("h1, h2, h3, h4, h5, h6") ? el : el.querySelector("h1, h2, h3, h4, h5, h6");
-      if (h && h.textContent.trim()) return h.textContent.trim();
-      el = el.previousElementSibling;
-    }
-    return "";
-  }
-  function isFirstRun(start) {
-    let el = start.previousElementSibling;
-    while (el) {
-      if (isCard(el) || el.hasAttribute(CONSUMED) || el.querySelector(`.${CARD_CLASS}, [${CONSUMED}]`)) return false;
-      el = el.previousElementSibling;
-    }
-    return true;
-  }
   function buildRow(card, document) {
     const nameEl = card.querySelector(".title:not(.cmp-title--black) h3, h3");
     const name = nameEl ? nameEl.textContent.trim() : "";
@@ -125,11 +108,6 @@ var CustomImportScript = (() => {
     if (!element || !element.parentElement || element.hasAttribute(CONSUMED)) return;
     const start = runStart(element);
     const cards = runCards(start);
-    const heading = precedingHeading(start).toLowerCase();
-    let square;
-    if (heading.includes("contributor")) square = true;
-    else if (heading.includes("guide")) square = false;
-    else square = isFirstRun(start);
     const cells = [];
     cards.forEach((card) => {
       const row = buildRow(card, document);
@@ -137,8 +115,7 @@ var CustomImportScript = (() => {
     });
     cards.forEach((card) => card.setAttribute(CONSUMED, ""));
     if (!cells.length) return;
-    const name = square ? "Cards Profile (square)" : "Cards Profile";
-    const block = WebImporter.Blocks.createBlock(document, { name, cells });
+    const block = WebImporter.Blocks.createBlock(document, { name: "Cards Profile", cells });
     block.setAttribute(CONSUMED, "");
     start.replaceWith(block);
     cards.slice(1).forEach((card) => card.remove());
